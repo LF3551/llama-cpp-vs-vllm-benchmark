@@ -1,0 +1,7 @@
+results*/
+data/
+models/
+.venv/
+llama.cpp/
+__pycache__/
+*.log

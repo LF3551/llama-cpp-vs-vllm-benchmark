@@ -1,0 +1,97 @@
+{
+  "port": 8000,
+  "context": 131072,
+  "slots": 32,
+  "models": {
+    "nvfp4": {
+      "repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+      "include": [
+        "*"
+      ]
+    },
+    "gguf-q8": {
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "include": [
+        "Qwen4-35B-A3B-Q8_0*"
+      ]
+    },
+    "gguf-q4": {
+      "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "include": [
+        "Qwen4-35B-A3B-Q4_K_M*"
+      ]
+    }
+  },
+  "setups": [
+    {
+      "name": "vllm-nvfp4",
+      "engine": "vllm",
+      "model": "nvfp4",
+      "kv": "auto"
+    },
+    {
+      "name": "llama-q4",
+      "engine": "llama",
+      "model": "gguf-q4",
+      "kv": "f16"
+    },
+    {
+      "name": "vllm-nvfp4-kv-fp8",
+      "engine": "vllm",
+      "model": "nvfp4",
+      "kv": "fp8"
+    },
+    {
+      "name": "llama-q4-kv-q8",
+      "engine": "llama",
+      "model": "gguf-q4",
+      "kv": "q8_0"
+    },
+    {
+      "name": "llama-q4-kv-q4",
+      "engine": "llama",
+      "model": "gguf-q4",
+      "kv": "q4_0"
+    },
+    {
+      "name": "llama-q8",
+      "engine": "llama",
+      "model": "gguf-q8",
+      "kv": "f16",
+      "context": 32768,
+      "slots": 8,
+      "only": [
+        "quality"
+      ]
+    }
+  ],
+  "speed": {
+    "concurrency": [
+      1,
+      4,
+      8,
+      16,
+      32
+    ],
+    "rounds": 3,
+    "prompt_words": 1500,
+    "output_tokens": 512
+  },
+  "quality": {
+    "questions": 1000,
+    "block": 20,
+    "seed": 42,
+    "max_tokens": 2048,
+    "concurrency": 16
+  },
+  "recall": {
+    "documents": 20,
+    "facts": 8,
+    "words": 40000,
+    "seed": 7,
+    "concurrency": 2
+  }
+}
